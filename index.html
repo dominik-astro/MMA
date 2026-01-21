@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>青岛西海岸新区音乐家大联盟+音乐社交空间 - 详细展示</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+        
+        :root {
+            --primary: #1a6bc4;
+            --primary-light: #4a90e2;
+            --secondary: #f39c12;
+            --dark: #2c3e50;
+            --light: #ecf0f1;
+            --gray: #95a5a6;
+            --success: #27ae60;
+        }
+        
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* 头部样式 */
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(255,255,255,0.1)"/></svg>');
+            background-size: cover;
+        }
+        
+        .header-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .logo-text h1 {
+            font-size: 1.8rem;
+            margin-bottom: 5px;
+        }
+        
+        .logo-text p {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+        
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+        
+        nav li {
+            margin-left: 20px;
+        }
+        
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+        
+        nav a:hover {
+            background: rgba(255,255,255,0.2);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        
+        /* 英雄区域 */
+        .hero {
+            padding: 100px 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" preserveAspectRatio="none"><path fill="%231a6bc4" fill-opacity="0.05" d="M0,0 L1200,0 L1200,600 Q600,500 0,600 Z"/></svg>') no-repeat bottom;
+            background-size: cover;
+            text-align: center;
+        }
+        
+        .hero h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 900px;
+            margin: 0 auto 30px;
+            color: var(--dark);
+            line-height: 1.8;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: var(--secondary);
+            color: white;
+            padding: 15px 35px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+            margin: 10px;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(243, 156, 18, 0.4);
+        }
+        
+        .cta-button.secondary {
+            background: transparent;
+            border: 2px solid var(--primary);
+            color: var(--primary);
+            box-shadow: none;
+        }
+        
+        .cta-button.secondary:hover {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* 主要内容区域 */
+        .section-title {
+            text-align: center;
+            margin: 80px 0 50px;
+            position: relative;
+        }
+        
+        .section-title h2 {
+            display: inline-block;
+            font-size: 2.2rem;
+            color: var(--dark);
+            padding-bottom: 15px;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-intro {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 80px;
+        }
+        
+        .feature-card {
+            background: white;
+            border-radius: 12px;
+            padding: 35px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 6px;
+            height: 100%;
+            background: var(--primary);
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+        
+        .feature-card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+        
+        .feature-card p {
+            margin-bottom: 15px;
+            color: #555;
+            line-height: 1.7;
+        }
+        
+        .feature-card ul {
+            padding-left: 20px;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card li {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .highlight {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: white;
+            padding: 80px 0;
+            margin: 80px 0;
+        }
+        
+        .highlight-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .highlight-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+        }
+        
+        .highlight-content p {
+            font-size: 1.2rem;
+            line-height: 1.8;
+            opacity: 0.95;
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            margin: 80px 0;
+        }
+        
+        .stat-item {
+            text-align: center;
+            padding: 30px 20px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: transform 0.3s;
+        }
+        
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: bold;
+            color: var(--primary);
+            margin-bottom: 15px;
+        }
+        
+        .stat-label {
+            font-size: 1.2rem;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 40px 0;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+        
+        th, td {
+            padding: 18px 20px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+        
+        th {
+            background: var(--primary);
+            color: white;
+            font-weight: 600;
+        }
+        
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        
+        tr:hover {
+            background-color: #f1f7ff;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 80px auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background: var(--primary-light);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+        }
+        
+        .timeline-item {
+            padding: 15px 50px;
+            position: relative;
+            width: 50%;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .timeline-item:nth-child(odd) {
+            left: 0;
+        }
+        
+        .timeline-item:nth-child(even) {
+            left: 50%;
+        }
+        
+        .timeline-content {
+            padding: 25px 30px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+        
+        .timeline-content::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            background: white;
+            top: 25px;
+            transform: rotate(45deg);
+            box-shadow: 3px -3px 5px rgba(0,0,0,0.05);
+        }
+        
+        .timeline-item:nth-child(even) .timeline-content::after {
+            left: -10px;
+            right: auto;
+            box-shadow: -3px 3px 5px rgba(0,0,0,0.05);
+        }
+        
+        .timeline-item h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .timeline-item p {
+            line-height: 1.7;
+            color: #555;
+        }
+        
+        .contact-info {
+            background: white;
+            border-radius: 12px;
+            padding: 50px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            margin: 80px 0;
+        }
+        
+        .contact-info h2 {
+            color: var(--primary);
+            margin-bottom: 25px;
+            font-size: 2rem;
+        }
+        
+        .contact-details {
+            font-size: 1.3rem;
+            margin: 25px 0;
+            line-height: 1.8;
+        }
+        
+        .contact-details i {
+            margin-right: 10px;
+            color: var(--primary);
+        }
+        
+        footer {
+            background: var(--dark);
+            color: white;
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+        
+        .footer-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin-bottom: 30px;
+        }
+        
+        .footer-logo {
+            display: flex;
+            align-items: center;
+        }
+        
+        .footer-logo i {
+            font-size: 2.5rem;
+            margin-right: 15px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 20px;
+        }
+        
+        .social-links a {
+            color: white;
+            font-size: 1.8rem;
+            transition: color 0.3s;
+        }
+        
+        .social-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .copyright {
+            margin-top: 30px;
+            width: 100%;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .logo {
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+            
+            nav ul {
+                flex-direction: column;
+                width: 100%;
+                margin-top: 20px;
+            }
+            
+            nav li {
+                margin: 10px 0;
+            }
+            
+            .mobile-menu-btn {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+            }
+            
+            .hero h2 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1.1rem;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline::after {
+                left: 31px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 25px;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+            }
+            
+            .timeline-content::after {
+                left: -10px;
+                right: auto;
+                box-shadow: -3px 3px 5px rgba(0,0,0,0.05);
+            }
+            
+            .footer-content {
+                flex-direction: column;
+            }
+            
+            .footer-logo {
+                margin-bottom: 20px;
+            }
+            
+            .contact-info {
+                padding: 30px 20px;
+            }
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .tab-container {
+            margin: 50px 0;
+        }
+        
+        .tabs {
+            display: flex;
+            border-bottom: 2px solid #eee;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .tab {
+            padding: 15px 25px;
+            cursor: pointer;
+            font-weight: 600;
+            color: #666;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+        }
+        
+        .tab.active {
+            color: var(--primary);
+            border-bottom: 3px solid var(--primary);
+        }
+        
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部 -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-music"></i>
+                    <div class="logo-text">
+                        <h1>音乐家大联盟</h1>
+                        <p>音乐社交空间 · 青岛西海岸新区</p>
+                    </div>
+                </div>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <nav>
+                    <ul>
+                        <li><a href="#about">项目简介</a></li>
+                        <li><a href="#features">核心特色</a></li>
+                        <li><a href="#mechanism">运营机制</a></li>
+                        <li><a href="#goals">运营目标</a></li>
+                        <li><a href="#contact">合作联系</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- 英雄区域 -->
+    <section class="hero">
+        <div class="container">
+            <h2>音乐人共生共创平台</h2>
+            <p>以"音乐人共生共创"为核心，深度结合青岛西海岸本土资源，搭建"品牌+空间+生态"的三维运营体系，打造兼具地域特色与商业价值的音乐服务新生态。本项目通过积分联动、收益共享机制，联动政府、企业、文旅等多方资源，实现多方共赢的商业闭环。</p>
+            <div>
+                <a href="#contact" class="cta-button">立即加入我们</a>
+                <a href="#features" class="cta-button secondary">了解更多</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 项目简介 -->
+    <section id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>项目简介</h2>
+            </div>
+            <div class="section-intro">
+                <p>青岛西海岸新区音乐家大联盟+音乐社交空间项目以青岛音乐家大联盟品牌管理有限公司为核心运营载体，整合多方资源形成协同矩阵，打造兼具地域特色与商业价值的音乐服务新生态。</p>
+            </div>
+            <div class="features">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>核心主体与合作体系</h3>
+                    <p>以青岛音乐家大联盟品牌管理有限公司为核心运营载体，整合多方资源形成协同矩阵，明确各主体定位与权责。</p>
+                    <ul>
+                        <li><strong>核心品牌联动：</strong>浪青岛联创共同体生态</li>
+                        <li><strong>补充合作单元：</strong>音乐培训机构、乐器品牌、录音制作团队、胶南茂腔传承中心等本土特色主体</li>
+                        <li><strong>组织架构：</strong>乐序管家、值班音乐人店长制度、专属资源对接专员</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-map-marker-alt"></i>
+                    </div>
+                    <h3>核心场地</h3>
+                    <p>隆基嘉园四楼500m²多功能会客厅，打造音乐家专属"第三空间"，无需大规模改造即可快速落地。</p>
+                    <ul>
+                        <li><strong>功能分区：</strong>茶室、麻将牌室、标准化会议室、高端餐饮包房等</li>
+                        <li><strong>核心用途：</strong>会员交流、项目洽谈、演出彩排、高端商务宴请、主题沙龙举办</li>
+                        <li><strong>地理位置：</strong>家佳源南邻，配套设施完善，交通便利</li>
+                    </ul>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>战略合作伙伴</h3>
+                    <p>精准对接适配音乐场景的赞助商，结合本土资源明确权益置换逻辑，实现双向赋能。</p>
+                    <div class="table-container">
+                        <table>
+                            <tr>
+                                <th>合作类型</th>
+                                <th>合作对象</th>
+                                <th>核心权益回报</th>
+                            </tr>
+                            <tr>
+                                <td>品牌赞助</td>
+                                <td>乐器品牌、文创商家、本地企业等</td>
+                                <td>活动冠名权、物料品牌露出、会员专属福利置换等</td>
+                            </tr>
+                            <tr>
+                                <td>场地合作</td>
+                                <td>凤凰之声大剧院、星光岛大剧院等</td>
+                                <td>共享客流资源、联合举办音乐会、收入分成等</td>
+                            </tr>
+                            <tr>
+                                <td>渠道合作</td>
+                                <td>婚庆公司、活动策划机构等</td>
+                                <td>音乐服务打包推荐、合作佣金分成、客户资源互换等</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 核心特色 -->
+    <section id="features" class="highlight">
+        <div class="container">
+            <div class="highlight-content">
+                <h2>七大差异化亮点</h2>
+                <p>融合音乐疗愈、兴趣乐器、青岛特色演出、茂腔非遗联动，覆盖商务、文旅、大众多元场景，规避同质化竞争。项目以"音乐人共生共创"为核心，深度结合青岛西海岸本土资源，打造兼具地域特色与商业价值的音乐服务新生态。</p>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <div class="container">
+            <div class="tab-container">
+                <div class="tabs">
+                    <div class="tab active" data-tab="tab1">音乐人专属权益</div>
+                    <div class="tab" data-tab="tab2">积分与收益联动</div>
+                    <div class="tab" data-tab="tab3">分层课程体系</div>
+                    <div class="tab" data-tab="tab4">IP矩阵打造</div>
+                </div>
+                
+                <div class="tab-content active" id="tab1">
+                    <div class="features">
+                        <div class="feature-card">
+                            <h3>消费折扣</h3>
+                            <p>注册音乐人可享全场景消费折扣（咖啡茶饮、棋牌室、录音棚5折，酒水、包房8折），在演出门票、演出服装租赁、乐器购置/培训等方面，享受低于门店最优活动的专属折扣。</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>资源对接</h3>
+                            <p>核心共创音乐人可免费使用录音棚（每月限4小时），优先对接企业商务合作、婚礼寿宴演出、啤酒节等大型户外活动订单，依托联盟智库专家获得方案指导与曲目编排支持。</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>IP与面子需求</h3>
+                            <p>为有咖位的音乐人打造"轻社交课程体系"，以沙龙、分享会形式开展（定价亲民，不掉段位），兼顾IP维护与流量转化；针对高端接待场景，联合打造"音乐高朋会""私家闭门宴"，提供青岛特色专属文艺演出。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="tab2">
+                    <div class="features">
+                        <div class="feature-card">
+                            <h3>贡献积分体系</h3>
+                            <p>量化价值，精准兑换：音乐人授课1课时获50积分，参与空间改造、乐器技法传承分享获20-100积分/次，成功纳新1名共创音乐人获30积分。</p>
+                            <p>兑换体系：1积分可兑换1元空间消费额度；100积分可兑换录音棚1小时使用权；累计500积分可兑换赞助商提供的产品；累计1000积分可升级为"联合主理人"。</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>收益分成机制</h3>
+                            <p>公平分配，激发动力：严格按约定比例分配，兼顾各方利益。</p>
+                            <div class="stats">
+                                <div class="stat-item">
+                                    <div class="stat-number">55%</div>
+                                    <div class="stat-label">项目方收益分成</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">15%</div>
+                                    <div class="stat-label">场地方收益分成</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">15%</div>
+                                    <div class="stat-label">媒体运营方收益分成</div>
+                                </div>
+                                <div class="stat-item">
+                                    <div class="stat-number">15%</div>
+                                    <div class="stat-label">运营团队收益分成</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="tab3">
+                    <div class="features">
+                        <div class="feature-card">
+                            <h3>音乐自由课堂</h3>
+                            <p>采用梯度定价策略，降低入门门槛，吸引流量沉淀。第一个月999元，第二个月699元，第三个月399元；未学会任一门课程者，第四个月起按99元/月收费。</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>大师课堂</h3>
+                            <p>每月1-2场，邀请省市音协领导、驻区高校音乐学院教授、国家级指挥家等智库专家授课，采用付费制（定价399-999元/人），提供一对一指导机会。</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>特色课堂</h3>
+                            <p>爱好者AI创作灵感课堂：依托玑衡AI智库，提供AI作曲、歌词生成工具；音乐疗愈课堂：传递"音乐高尚、疗愈身心、释放多巴胺"的核心价值。</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="tab-content" id="tab4">
+                    <div class="features">
+                        <div class="feature-card">
+                            <h3>账号矩阵</h3>
+                            <p>整合联盟IP与音乐人个人IP，搭建"1个官方账号+N个音乐人账号"的矩阵，协同发布内容（演奏片段、课程花絮、茂腔演绎、幕后故事）。</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>IP联动</h3>
+                            <p>联合浪青岛联创共同体生态与本地融媒体中心，打造公益音乐IP（如老年音乐课堂、乡村音乐支教、"城市音乐漫游"公益计划），提升品牌美誉度。</p>
+                        </div>
+                        <div class="feature-card">
+                            <h3>话题运营</h3>
+                            <p>发起#西海岸音乐人集结#话题挑战，扩大区域影响力，吸引年轻音乐人关注与加入。</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 运营机制 -->
+    <section id="mechanism">
+        <div class="container">
+            <div class="section-title">
+                <h2>运营机制</h2>
+            </div>
+            <div class="section-intro">
+                <p>采用"服务公司统筹+音乐人共创"双驱动模式，强化"人人都是主人"的归属感，打破传统空间运营的单一管理逻辑。</p>
+            </div>
+            
+            <div class="features">
+                <div class="feature-card">
+                    <h3>核心运营模式</h3>
+                    <p>服务公司负责标准化运营（账务、合规、资源对接），共创音乐人参与空间建设、课程研发、活动策划，既是服务者也是受益者，形成情感与利益双重绑定。</p>
+                    <p>同步联动政府、企业、学校、文旅四大领域核心资源，构建"人才孵化、资源对接、商业变现、文化推广"于一体的西海岸音乐服务新生态。</p>
+                </div>
+                <div class="feature-card">
+                    <h3>核心优势与创新</h3>
+                    <p>本项目结合青岛西海岸新区的地域特色，打造独具特色的音乐生态：</p>
+                    <ul>
+                        <li><strong>本土文化融合：</strong>将胶南茂腔等非遗元素与现代音乐形式结合，打造青岛特色音乐IP</li>
+                        <li><strong>多场景覆盖：</strong>覆盖商务宴请、文旅体验、大众娱乐等多重场景，满足不同客户需求</li>
+                        <li><strong>生态闭环：</strong>形成"人才孵化-内容创作-商业变现-文化传播"的完整生态链</li>
+                        <li><strong>科技赋能：</strong>依托玑衡AI智库，为音乐创作提供技术支持，降低创作门槛</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 运营目标 -->
+    <section id="goals">
+        <div class="container">
+            <div class="section-title">
+                <h2>运营目标</h2>
+            </div>
+            <div class="section-intro">
+                <p>按3个月、6个月、1年三个阶段设定目标，循序渐进搭建生态，确保每一步可落地、可考核。</p>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>初期目标 (1-3个月)</h3>
+                        <p>基础搭建期：完成场地改造与配套设施落地，制定课程表与课程体系；搭建基础私域，注册会员达500人，深度共创音乐人50+，签订3-5家战略赞助商；完成首批线上账号搭建，开展3-5场小型主题活动。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>中期目标 (4-6个月)</h3>
+                        <p>流量增长期：联动凤凰之声大剧院、星光岛大剧院，承接1-2场小型演出活动；社交空间学员达500人；完善积分体系与收益分配机制，共创音乐人活跃度达80%以上；线上矩阵账号增至30+，累计曝光量达50万+。</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <h3>长期目标 (7-12个月)</h3>
+                        <p>生态成熟期：线上矩阵账号达100+，形成稳定内容产出机制；策划大中小型音乐活动50场；拓展3-5个核心变现渠道，实现月均盈利5万元以上，形成"人才-资源-变现"的良性循环。</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 合作联系 -->
+    <section id="contact">
+        <div class="container">
+            <div class="section-title">
+                <h2>合作联系</h2>
+            </div>
+            <div class="contact-info">
+                <h2>加入音乐家大联盟</h2>
+                <p>单位/个人会员均可申请，提交资料审核通过后，享受全周期赋能服务。</p>
+                <div class="contact-details">
+                    <p><i class="fas fa-user"></i> 联系人：迟飞</p>
+                    <p><i class="fas fa-phone"></i> 联系方式：13070832238</p>
+                    <p><i class="fas fa-map-marker-alt"></i> 核心场地：隆基嘉园四楼500m²多功能会客厅</p>
+                </div>
+                <a href="tel:13070832238" class="cta-button">立即联系</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 页脚 -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">
+                    <i class="fas fa-music"></i>
+                    <div>
+                        <h3>音乐家大联盟</h3>
+                        <p>音乐社交空间 · 青岛西海岸新区</p>
+                    </div>
+                </div>
+                <div class="social-links">
+                    <a href="#"><i class="fab fa-weixin"></i></a>
+                    <a href="#"><i class="fab fa-weibo"></i></a>
+                    <a href="#"><i class="fab fa-douyin"></i></a>
+                </div>
+                <div class="copyright">
+                    <p>&copy; 2023 青岛西海岸新区音乐家大联盟+音乐社交空间 版权所有</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 移动端菜单切换
+        document.querySelector('.mobile-menu-btn').addEventListener('click', function() {
+            document.querySelector('nav ul').classList.toggle('show');
+        });
+        
+        // 平滑滚动
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                window.scrollTo({
+                    top: targetElement.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+                
+                // 移动端点击后关闭菜单
+                if (window.innerWidth <= 768) {
+                    document.querySelector('nav ul').classList.remove('show');
+                }
+            });
+        });
+        
+        // 标签切换功能
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // 移除所有标签的活动状态
+                document.querySelectorAll('.tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // 添加当前标签的活动状态
+                this.classList.add('active');
+                
+                // 隐藏所有内容
+                document.querySelectorAll('.tab-content').forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // 显示对应内容
+                const tabId = this.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+        
+        // 滚动动画
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.5s ease-in forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // 观察所有特性卡片和时间轴项目
+        document.querySelectorAll('.feature-card, .timeline-item, .stat-item').forEach(el => {
+            el.style.opacity = '0';
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
